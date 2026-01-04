@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PROXY PLUG</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0f1115;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    header {
+      padding: 20px;
+      text-align: center;
+      background: #141824;
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 {
+      margin: 0;
+      letter-spacing: 3px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      padding: 16px;
+      position: relative;
+      z-index: 2;
+    }
+
+    h2 {
+      grid-column: 1 / -1;
+      margin-top: 20px;
+    }
+
+    .card {
+      background: #1b2033;
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+    }
+
+    .card button {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      background: #5865f2;
+      color: white;
+      font-size: 15px;
+    }
+
+    .card button:hover {
+      background: #4752c4;
+    }
+
+    iframe {
+      width: 100%;
+      height: 80vh;
+      border: none;
+      margin-top: 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      opacity: 0.6;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Snow */
+    .snowflake {
+      position: fixed;
+      top: -10px;
+      color: white;
+      user-select: none;
+      pointer-events: none;
+      animation: fall linear infinite;
+      z-index: 1;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>PROXY PLUG</h1>
+  <p>Games • Apps • Search</p>
+
+  <form onsubmit="duckSearch(event)" style="margin-top:12px; display:flex; justify-content:center; gap:8px;">
+    <input id="duckQuery" type="text" placeholder="Search with DuckDuckGo"
+      style="padding:10px; width:260px; border-radius:8px; border:none;">
+    <button type="submit"
+      style="padding:10px 16px; border-radius:8px; border:none; cursor:pointer;">
+      Search
+    </button>
+  </form>
+</header>
+
+<div class="grid">
+
+  <h2>🔫 Shooting Games</h2>
+  <div class="card"><h3>Shell Shockers</h3><button onclick="play('https://shellshock.io')">Play</button></div>
+  <div class="card"><h3>Krunker</h3><button onclick="play('https://krunker.io')">Play</button></div>
+  <div class="card"><h3>Shooter.io</h3><button onclick="play('https://shooter.io')">Play</button></div>
+  <div class="card"><h3>Venge.io</h3><button onclick="play('https://venge.io')">Play</button></div>
+  <div class="card"><h3>BuildNow GG</h3><button onclick="play('https://buildnow.gg')">Play</button></div>
+  <div class="card"><h3>1v1.LOL</h3><button onclick="play('https://1v1.lol')">Play</button></div>
+  <div class="card"><h3>Bullet Force</h3><button onclick="play('https://www.crazygames.com/game/bullet-force')">Play</button></div>
+  <div class="card"><h3>WarBrokers</h3><button onclick="play('https://warbrokers.io')">Play</button></div>
+
+  <h2>🏎️ Car Games</h2>
+  <div class="card"><h3>Drift Hunters</h3><button onclick="play('https://drifthunters.com')">Play</button></div>
+  <div class="card"><h3>Madalin Stunt Cars 2</h3><button onclick="play('https://www.madalingames.com/game/madalin-stunt-cars-2')">Play</button></div>
+  <div class="card"><h3>Madalin Stunt Cars 3</h3><button onclick="play('https://www.madalingames.com/game/madalin-stunt-cars-3')">Play</button></div>
+  <div class="card"><h3>City Car Driving</h3><button onclick="play('https://www.crazygames.com/game/city-car-driving-stunt-master')">Play</button></div>
+  <div class="card"><h3>Racing Limits</h3><button onclick="play('https://www.crazygames.com/game/racing-limits')">Play</button></div>
+  <div class="card"><h3>Drift Boss</h3><button onclick="play('https://www.crazygames.com/game/drift-boss')">Play</button></div>
+  <div class="card"><h3>Burnout Drift</h3><button onclick="play('https://www.crazygames.com/game/burnout-drift')">Play</button></div>
+
+  <h2>📱 Apps</h2>
+  <div class="card"><h3>TikTok</h3><button onclick="openApp('https://www.tiktok.com')">Open</button></div>
+  <div class="card"><h3>YouTube</h3><button onclick="openApp('https://www.youtube.com')">Open</button></div>
+  <div class="card"><h3>Instagram</h3><button onclick="openApp('https://www.instagram.com')">Open</button></div>
+  <div class="card"><h3>Discord</h3><button onclick="openApp('https://discord.com/app')">Open</button></div>
+  <div class="card"><h3>Spotify</h3><button onclick="openApp('https://open.spotify.com')">Open</button></div>
+
+</div>
+
+<div id="player"></div>
+
+<footer>© PROXY PLUG</footer>
+
+<script>
+  function play(url) {
+    document.getElementById("player").innerHTML =
+      `<iframe src="${url}" allowfullscreen></iframe>`;
+    window.scrollTo(0, document.body.scrollHeight);
+  }
+
+  function openApp(url) {
+    window.open(url, "_blank");
+  }
+
+  function duckSearch(e) {
+    e.preventDefault();
+    const q = document.getElementById("duckQuery").value;
+    if (!q) return;
+    window.open(`https://duckduckgo.com/?q=${encodeURIComponent(q)}`, "_blank");
+  }
+
+  // Snow
+  const snowCount = 60;
+  for (let i = 0; i < snowCount; i++) {
+    const s = document.createElement("div");
+    s.className = "snowflake";
+    s.innerHTML = "❄";
+    s.style.left = Math.random() * 100 + "vw";
+    s.style.opacity = Math.random();
+    s.style.fontSize = Math.random() * 10 + 10 + "px";
+    s.style.animationDuration = Math.random() * 5 + 5 + "s";
+    document.body.appendChild(s);
+  }
+</script>
+
+</body>
+</html>
